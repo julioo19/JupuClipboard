@@ -1,6 +1,7 @@
 package com.julioo19.clipboard;
 
-import com.julioo19.utils.CompareUtils;
+import com.julioo19.shared.utils.CompareUtils;
+import com.julioo19.shared.utils.ImageUtils;
 
 import java.awt.Image;
 import java.awt.datatransfer.DataFlavor;
@@ -9,6 +10,8 @@ import java.util.List;
 public class ClipboardMonitor implements Runnable {
     private volatile boolean running = true;
     private ClipboardManager clipboardManager;
+    private String textContent;
+    private Image imageContent;
 
     public ClipboardMonitor(ClipboardManager clipboardManager) {
         this.clipboardManager = clipboardManager;
@@ -19,8 +22,8 @@ public class ClipboardMonitor implements Runnable {
     @Override
     public void run() {
         System.out.println("Listening to clipboard...");
-        String textContent = clipboardManager.getClipboard();
-        Image imageContent = clipboardManager.getImageClipboard();
+        textContent = clipboardManager.getClipboard();
+        imageContent = clipboardManager.getImageClipboard();
 
         while (running) {
             try {
@@ -35,7 +38,7 @@ public class ClipboardMonitor implements Runnable {
                 String currentText = clipboardManager.getClipboard();
                 if (!CompareUtils.isSameText(textContent, currentText)) {
                     textContent = currentText;
-                    /* TODO: serialize via Snapshot
+                    /* TODO: Sender must receive the new value
                      * 1. call toBase64
                      * 2. call serialize(value)
                      * */
@@ -46,9 +49,10 @@ public class ClipboardMonitor implements Runnable {
                 Image currentImage = clipboardManager.getImageClipboard();
                 if (!CompareUtils.isSameImage(imageContent, currentImage)) {
                     imageContent = currentImage;
-                    /* TODO: serialize via Snapshot
-                     * 1. call toBase64
-                     * 2. call serialize(value)
+
+                    /* TODO: Sender must receive new value
+                     *
+                     *
                      * */
                     System.out.println("Clipboard was changed!");
                 }
@@ -57,4 +61,11 @@ public class ClipboardMonitor implements Runnable {
 
     }
 
+    public Image getImageContent() {
+        return imageContent;
+    }
+
+    public String getTextContent() {
+        return textContent;
+    }
 }
