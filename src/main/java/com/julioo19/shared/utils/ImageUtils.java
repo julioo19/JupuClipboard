@@ -1,9 +1,15 @@
 package com.julioo19.shared.utils;
 
+import javax.imageio.ImageIO;
 import java.awt.*;
 import java.awt.image.BufferedImage;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.util.Base64;
 
 public final class ImageUtils {
+
+    private static final int SIZE = 32768;
 
     private ImageUtils() {}
 
@@ -34,6 +40,18 @@ public final class ImageUtils {
         if (width <= 0 || height <= 0) {
             throw new IllegalArgumentException("Invalid image dimensions!");
         }
+    }
+
+    private static byte[] toBytes(BufferedImage bimage) throws IOException {
+        int estimatedSize = Math.max(SIZE, (bimage.getHeight() * bimage.getWidth()) / 2);
+        ByteArrayOutputStream baos = new ByteArrayOutputStream(estimatedSize);
+        ImageIO.write(bimage, "png", baos);
+        return baos.toByteArray();
+    }
+
+    public static String toBase64(BufferedImage bimage) throws IOException {
+        byte[] imageBytes = ImageUtils.toBytes(bimage);
+        return Base64.getEncoder().encodeToString(imageBytes);
     }
 
 }
