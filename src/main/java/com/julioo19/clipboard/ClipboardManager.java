@@ -1,10 +1,13 @@
 package com.julioo19.clipboard;
 
+import com.julioo19.shared.utils.ImageUtils;
+
 import java.awt.*;
 import java.awt.datatransfer.Clipboard;
 import java.awt.datatransfer.DataFlavor;
 import java.awt.datatransfer.Transferable;
 import java.awt.datatransfer.UnsupportedFlavorException;
+import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.List;
@@ -54,13 +57,13 @@ public class ClipboardManager {
         return clipboardContent;
     }
 
-    public synchronized Image getImageClipboard(){
-        Image clipboardContent = null;
+    public synchronized BufferedImage getImageClipboard(){
+        BufferedImage clipboardContent = null;
         try{
             Transferable contents = clientClipboard.getContents(null);
             boolean hasTransferableImage = contents != null && contents.isDataFlavorSupported(DataFlavor.imageFlavor);
             if (hasTransferableImage){
-                clipboardContent = (Image) contents.getTransferData(DataFlavor.imageFlavor);
+                clipboardContent = ImageUtils.toBufferedImage((Image) contents.getTransferData(DataFlavor.imageFlavor));
             }
             else{
                 System.out.println("No image was found in clipboard");

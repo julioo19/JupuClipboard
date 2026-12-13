@@ -5,6 +5,7 @@ import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.util.Base64;
 
 public final class ImageUtils {
@@ -42,16 +43,15 @@ public final class ImageUtils {
         }
     }
 
-    private static byte[] toBytes(BufferedImage bimage) throws IOException {
+    public static byte[] toBytes(BufferedImage bimage) throws IOException {
         int estimatedSize = Math.max(SIZE, (bimage.getHeight() * bimage.getWidth()) / 2);
         ByteArrayOutputStream baos = new ByteArrayOutputStream(estimatedSize);
         ImageIO.write(bimage, "png", baos);
         return baos.toByteArray();
     }
 
-    public static String toBase64(BufferedImage bimage) throws IOException {
-        byte[] imageBytes = ImageUtils.toBytes(bimage);
-        return Base64.getEncoder().encodeToString(imageBytes);
+    public static byte[] toBytes(String text) {
+        return text.getBytes(StandardCharsets.UTF_8);
     }
 
 }

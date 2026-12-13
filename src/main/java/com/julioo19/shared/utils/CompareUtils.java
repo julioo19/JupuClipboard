@@ -8,16 +8,16 @@ public final class CompareUtils {
     private CompareUtils() {
     }
 
-    public static boolean isSameImage(Image firstImage, Image secondImage) {
+    public static boolean isSameImage(BufferedImage firstImage, BufferedImage secondImage) {
         if (firstImage == null || secondImage == null) {
             return false;
         }
-        BufferedImage firstBufferedImage = ImageUtils.toBufferedImage(firstImage);
-        BufferedImage secondBufferedImage = ImageUtils.toBufferedImage(secondImage);
+        //BufferedImage firstBufferedImage = ImageUtils.toBufferedImage(firstImage);
+        //BufferedImage secondBufferedImage = ImageUtils.toBufferedImage(secondImage);
 
-        DataBuffer dbFirst = firstBufferedImage.getData().getDataBuffer();
+        DataBuffer dbFirst = firstImage.getData().getDataBuffer();
         int firstImageSize = dbFirst.getSize();
-        DataBuffer dbSecond = secondBufferedImage.getData().getDataBuffer();
+        DataBuffer dbSecond = secondImage.getData().getDataBuffer();
         int secondImageSize = dbSecond.getSize();
 
         if (secondImageSize == firstImageSize) {
