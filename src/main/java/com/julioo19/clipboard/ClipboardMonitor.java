@@ -5,16 +5,19 @@ import com.julioo19.shared.utils.ImageUtils;
 
 import java.awt.Image;
 import java.awt.datatransfer.DataFlavor;
+import java.awt.image.BufferedImage;
 import java.util.List;
 
 public class ClipboardMonitor implements Runnable {
     private volatile boolean running = true;
     private ClipboardManager clipboardManager;
     private String textContent;
-    private Image imageContent;
+    private BufferedImage imageContent;
+    private final ClipboardListener clipboardListener;
 
-    public ClipboardMonitor(ClipboardManager clipboardManager) {
+    public ClipboardMonitor(ClipboardManager clipboardManager, ClipboardListener clipboardListener) {
         this.clipboardManager = clipboardManager;
+        this.clipboardListener = clipboardListener;
     }
     //private Image imageContent = null;
 
@@ -38,34 +41,19 @@ public class ClipboardMonitor implements Runnable {
                 String currentText = clipboardManager.getClipboard();
                 if (!CompareUtils.isSameText(textContent, currentText)) {
                     textContent = currentText;
-                    /* TODO: Sender must receive the new value
-                     * 1. call toBase64
-                     * 2. call serialize(value)
-                     * */
+                    clipboardListener.onTextChanged(textContent);
                     System.out.println("Clipboard was changed!");
                 }
-                // wont contain imageFlavor if null
+                // won´t contain imageFlavor if image is null
             } else if (dataFlavors.contains(DataFlavor.imageFlavor)) {
-                Image currentImage = clipboardManager.getImageClipboard();
+                BufferedImage currentImage = clipboardManager.getImageClipboard();
                 if (!CompareUtils.isSameImage(imageContent, currentImage)) {
                     imageContent = currentImage;
-
-                    /* TODO: Sender must receive new value
-                     *
-                     *
-                     * */
+                    clipboardListener.onImageChanged(imageContent);
                     System.out.println("Clipboard was changed!");
                 }
             }
         }
 
-    }
-
-    public Image getImageContent() {
-        return imageContent;
-    }
-
-    public String getTextContent() {
-        return textContent;
     }
 }
