@@ -11,16 +11,6 @@ public class MessageSender {
         this.dataOutputStream = dataOutputStream;
     }
 
-    public void sendBytes(byte[] bytes) {
-        try {
-            dataOutputStream.writeInt(bytes.length);
-            dataOutputStream.write(bytes);
-            dataOutputStream.flush();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-
     public void sendText(String text) {
         try {
             byte[] textBytes = ImageUtils.toBytes(text);
