@@ -56,4 +56,8 @@ public class ClipboardMonitor implements Runnable {
         }
 
     }
+
+    public void killMonitor() {
+        running = false;
+    }
 }
